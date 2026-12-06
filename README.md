@@ -130,10 +130,20 @@ python triage_tool.py --repo ihv1n/gh-issue-triage --output results.json
 
 ---
 
-## Installation from pip (coming soon)
+## Installation from pip
+
+You can install the package directly with:
 
 ```bash
 pip install gh-issue-triage
+```
+
+Or install from the source distribution:
+
+```bash
+pip install dist/gh-issue-triage-0.1.0.tar.gz
+# or
+pip install dist/gh-issue_triage-0.1.0-py3-none-any.whl
 ```
 
 ---
