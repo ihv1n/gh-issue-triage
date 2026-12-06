@@ -195,14 +195,54 @@ gh-issue-triage/
 ├── db.py                # SQLite storage layer
 ├── requirements.txt     # Python dependencies
 ├── scripts/
+│   ├── setup.py             # One-time local setup (deps + .env)
+│   ├── create_labels.py     # Creates standard GitHub labels
 │   ├── build_package.py     # Builds sdist + wheel
 │   └── publish_to_pypi.py   # Publishes to PyPI / TestPyPI
 ├── pyproject.toml       # Package metadata
+├── .env.example         # Copy to .env and fill in your tokens
 ├── .github/workflows/triage.yml   # Scheduled CI triage
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── SECURITY.md
+```
+
+---
+
+## Helper scripts
+
+Quick commands to get started and release:
+
+| Command | What it does |
+|---------|-------------|
+| `python scripts/setup.py` | Installs deps, creates `.env` from `.env.example` |
+| `python scripts/setup.py --create-labels` | Setup + create standard GitHub labels |
+| `python scripts/create_labels.py --repo owner/repo` | Creates triage labels (bug, enhancement, priority-*, etc.) |
+| `python scripts/build_package.py` | Builds sdist + wheel into `dist/` |
+| `python scripts/publish_to_pypi.py` | Publishes to TestPyPI → confirms → publishes to PyPI |
+
+### First time setup
+
+```bash
+# Clone and enter the repo
+git clone https://github.com/ihv1n/gh-issue-triage.git
+cd gh-issue-triage
+
+# One-time setup
+python scripts/setup.py
+
+# Edit .env with your tokens
+# Windows PowerShell:
+notepad .env
+# or bash:
+nano .env
+
+# Create standard GitHub labels on your repo
+python scripts/create_labels.py --repo ihv1n/gh-issue-triage
+
+# Run a dry triage (no changes on GitHub)
+python triage_tool.py --repo ihv1n/gh-issue-triage --limit 5
 ```
 
 ---
