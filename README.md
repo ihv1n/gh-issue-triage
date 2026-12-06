@@ -1,76 +1,179 @@
-# Better-Spotify
+# gh-issue-triage
 
-A Spotify-like music streaming interface in a dark minimalist style. Pure HTML/CSS/JS — no build step, no framework, no dependencies to install.
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![AI-powered](https://img.shields.io/badge/AI-LLM--powered-orange.svg)](README.md)
+[![GitHub Issues](https://img.shields.io/github/issues/ihv1n/gh-issue-triage.svg)](https://github.com/ihv1n/gh-issue-triage/issues)
+[![GitHub PRs](https://img.shields.io/github/issues-pr/ihv1n/gh-issue-triage.svg)](https://github.com/ihv1n/gh-issue-triage/pulls)
 
-## Live preview
+## What it does
 
-Open `index.html` directly in any modern browser.
+`gh-issue-triage` is an **AI-powered CLI tool** that automatically classifies, summarizes, and labels GitHub repository issues using LLMs. It helps maintainers spend less time sorting issues and more time fixing them.
 
-## Design system
+### Core capabilities
 
-| Token | Value |
-|-------|-------|
-| Background | `#000000` (true black) |
-| Surface / card | `#1A1A1A` |
-| Sidebar muted | `#222222` |
-| Secondary text | `#6B7280` |
-| Border / divider | `#2D2D2D` |
-| Foreground | `#FFFFFF` |
-| Accent / hover | `#FFFFFF` |
-| Destructive | `#EF4444` |
+- **Classify** issues as: bug, enhancement, question, discussion, or duplicate
+- **Summarize** long issue descriptions into one clear sentence
+- **Prioritize** issues (high / medium / low) based on keywords and context
+- **Auto-label** issues on GitHub with classification and priority tags
+- **Auto-comment** triage results directly on issues
+- **Store** triage history locally in SQLite for audit trails
 
-- No green, indigo, or blue — only black, grays, white
-- Lucide icons (no emojis)
-- Sharp corners (4px max)
-- 200ms transitions on interactive states
-- `:focus-visible` rings for keyboard navigation
-- Responsive at 375px / 768px / 1024px / 1440px
+---
 
-## Structure
+## How it works
+
+```text
+       ┌─────────────┐
+       │   START     │
+       └──────┬──────┘
+              ▼
+    ┌──────────────────┐
+    │ Fetch GitHub     │
+    │ issues (API)     │
+    └────────┬─────────┘
+             ▼
+    ┌──────────────────┐
+    │ Classify with    │
+    │ LLM (AI model)   │
+    └────────┬─────────┘
+             ▼
+    ┌──────────────────┐
+    │ Store in SQLite  │
+    │ + Optionally     │
+    │ label/comment    │
+    └────────┬─────────┘
+             ▼
+    ┌──────────────────┐
+    │ Print results    │
+    │ to terminal      │
+    └──────────────────┘
+```
+
+---
+
+## Quick start
+
+### 1. Install
+
+```bash
+# Clone the repo
+git clone https://github.com/ihv1n/gh-issue-triage.git
+cd gh-issue-triage
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### 2. Set up authentication
+
+You need a GitHub Personal Access Token with `repo` scope:
+
+```bash
+export GITHUB_TOKEN=ghp_your_token_here
+# Windows PowerShell:
+$env:GITHUB_TOKEN = "ghp_your_token_here"
+```
+
+You also need an LLM API key. The tool supports any OpenAI-compatible endpoint:
+
+```bash
+export LLM_API_KEY=sk-your-llm-key
+export LLM_BASE_URL=https://api.openai.com/v1   # optional, defaults to OpenAI
+export LLM_MODEL=gpt-3.5-turbo                  # optional
+```
+
+### 3. Run triage
+
+```bash
+# Classify all open issues (dry run - no changes on GitHub)
+python triage_tool.py --repo ihv1n/gh-issue-triage
+
+# Auto-label and auto-comment on GitHub
+python triage_tool.py --repo ihv1n/gh-issue-triage --auto-label --auto-comment
+
+# Limit to last 10 issues
+python triage_tool.py --repo ihv1n/gh-issue-triage --limit 10
+
+# Export results to JSON
+python triage_tool.py --repo ihv1n/gh-issue-triage --output results.json
+```
+
+---
+
+## Example output
 
 ```
-spotify-dark/
-├── index.html        # Self-contained app (HTML + CSS + JS)
+╔══════════════════════════════════════════╗
+║  Issue #42: App crashes on startup      ║
+╠══════════════════════════════════════════╣
+║  Type:      bug                         ║
+║  Priority:  high                        ║
+║  Summary:   Startup crash on Windows    ║
+║  Labels:    bug, priority-high          ║
+╚══════════════════════════════════════════╝
+```
+
+---
+
+## Features in detail
+
+| Feature | Description |
+|---------|-------------|
+| 🤖 AI Classification | LLM-powered categorization into 5 issue types |
+| 📝 Smart Summaries | One-sentence summaries of long descriptions |
+| 🚦 Priority Detection | High/medium/low based on urgency keywords |
+| 🏷️ Auto-Labeling | Applies `bug`, `enhancement`, `priority-*` labels on GitHub |
+| 💬 Auto-Commenting | Posts triage summary as a comment on each issue |
+| 💾 Local History | SQLite database stores every triage decision |
+| 🔧 Configurable | Works with any OpenAI-compatible LLM endpoint |
+
+---
+
+## Installation from pip (coming soon)
+
+```bash
+pip install gh-issue-triage
+```
+
+---
+
+## Project structure
+
+```
+gh-issue-triage/
+├── triage_tool.py       # Main CLI entry point
+├── github_client.py     # GitHub API wrapper
+├── classifier.py        # LLM classification logic
+├── db.py                # SQLite storage layer
+├── requirements.txt     # Python dependencies
+├── .github/workflows/triage.yml   # Scheduled CI triage
 ├── README.md
-└── .gitignore
+├── LICENSE
+├── CONTRIBUTING.md
+└── SECURITY.md
 ```
 
-## Features
+---
 
-- **Left sidebar** — Logo, Home, Search, Your Library, Create Playlist, Liked Songs, Install App, user profile
-- **Main** — "Good evening" greeting, recently played horizontal scroll, "Made for you" playlist grid
-- **Bottom player** — Album art, track title/artist, prev/play/pause/next, seek bar, volume, queue, device
-- **Keyboard** — Arrow keys seek on the progress bar; Enter/Space activate cards
+## CI / Scheduled triage
 
-## Make it a desktop app (.exe)
+The `.github/workflows/triage.yml` workflow runs triage on a schedule (daily) and can auto-label new issues. See the workflow file for configuration.
 
-This is a web app. To distribute it as a Windows `.exe`, wrap it with one of these:
+---
 
-**Option 1: Tauri (recommended, small binary)**
+## Contributing
 
-```bash
-# prerequisites: Rust + WebView2 runtime (included on Windows 10/11)
-cargo install tauri-cli
-cargo tauri init
-cargo tauri build   # produces src-tauri/target/release/*.msi and .exe
-```
-
-**Option 2: Electron**
-
-```bash
-npm init -y
-npm install electron --save-dev
-# add a main.js that loads index.html, then `npx electron-packager . --platform=win32`
-```
-
-**Option 3: WebView2 (native Win32, smallest)**
-
-Use Microsoft's WebView2 SDK to host `index.html` in a native window and compile with MSVC or MinGW.
-
-No approach produces an `.exe` from inside this repo without installing the matching toolchain first.
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and guidelines.
 
 ## License
 
-MIT
+MIT License. See [LICENSE](LICENSE) for details.
 
-![Preview](assets/preview.png)
+## Security
+
+Please see [SECURITY.md](SECURITY.md) for our security policy and responsible disclosure process.
+
+---
+
+**Built with ❤️ for open-source maintainers.**
