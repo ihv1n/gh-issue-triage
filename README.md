@@ -148,6 +148,43 @@ pip install dist/gh-issue_triage-0.1.0-py3-none-any.whl
 
 ---
 
+## Publishing to PyPI
+
+Helper scripts in `scripts/` make building and publishing straightforward:
+
+- `scripts/build_package.py` — builds the sdist and wheel into `dist/`
+- `scripts/publish_to_pypi.py` — uploads the built files to PyPI (with confirmation)
+
+### Publish (release)
+
+```bash
+# 1. Build the package
+python scripts/build_package.py
+
+# 2. Publish to PyPI (asks to confirm before uploading)
+# Set your PyPI API token as an environment variable first:
+$env:TWINE_PASSWORD = "pypi-your-token-here"   # PowerShell
+export TWINE_PASSWORD="pypi-your-token-here"   # bash
+
+python scripts/publish_to_pypi.py
+```
+
+The script uploads to TestPyPI first, asks for confirmation, then uploads to the public PyPI.
+
+### Test publish (dry run on TestPyPI)
+
+```bash
+python scripts/publish_to_pypi.py --test
+```
+
+This uploads to TestPyPI so you can verify everything works before the public release. Install from TestPyPI with:
+
+```bash
+pip install --index-url https://test.pypi.org/simple/ gh-issue-triage
+```
+
+---
+
 ## Project structure
 
 ```
@@ -157,6 +194,10 @@ gh-issue-triage/
 ├── classifier.py        # LLM classification logic
 ├── db.py                # SQLite storage layer
 ├── requirements.txt     # Python dependencies
+├── scripts/
+│   ├── build_package.py     # Builds sdist + wheel
+│   └── publish_to_pypi.py   # Publishes to PyPI / TestPyPI
+├── pyproject.toml       # Package metadata
 ├── .github/workflows/triage.yml   # Scheduled CI triage
 ├── README.md
 ├── LICENSE
