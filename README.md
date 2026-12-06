@@ -2,52 +2,52 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![AI-powered](https://img.shields.io/badge/AI-LLM--powered-orange.svg)](README.md)
+[![AI-powered](https://img.shields.io/badge/AI-LLM-powered-orange.svg)](README.md)
 [![GitHub Issues](https://img.shields.io/github/issues/ihv1n/gh-issue-triage.svg)](https://github.com/ihv1n/gh-issue-triage/issues)
 [![GitHub PRs](https://img.shields.io/github/issues-pr/ihv1n/gh-issue-triage.svg)](https://github.com/ihv1n/gh-issue-triage/pulls)
 
 ## What it does
 
-`gh-issue-triage` is an **AI-powered CLI tool** that automatically classifies, summarizes, and labels GitHub repository issues using LLMs. It helps maintainers spend less time sorting issues and more time fixing them.
+gh-issue-triage is an AI-powered CLI tool that automatically classifies, summarizes, and labels GitHub repository issues using LLMs. It helps maintainers spend less time sorting issues and more time fixing them.
 
 ### Core capabilities
 
-- **Classify** issues as: bug, enhancement, question, discussion, or duplicate
-- **Summarize** long issue descriptions into one clear sentence
-- **Prioritize** issues (high / medium / low) based on keywords and context
-- **Auto-label** issues on GitHub with classification and priority tags
-- **Auto-comment** triage results directly on issues
-- **Store** triage history locally in SQLite for audit trails
+- Classify issues as: bug, enhancement, question, discussion, or duplicate
+- Summarize long issue descriptions into one clear sentence
+- Prioritize issues (high / medium / low) based on keywords and context
+- Auto-label issues on GitHub with classification and priority tags
+- Auto-comment triage results directly on issues
+- Store triage history locally in SQLite for audit trails
 
 ---
 
 ## How it works
 
-```text
-       ┌─────────────┐
-       │   START     │
-       └──────┬──────┘
+```
+        ┌─────────────┐
+        │   START     │
+        └──────┬──────┘
+               ▼
+     ┌──────────────────┐
+     │ Fetch GitHub     │
+     │ issues (API)     │
+     └────────┬─────────┘
               ▼
-    ┌──────────────────┐
-    │ Fetch GitHub     │
-    │ issues (API)     │
-    └────────┬─────────┘
-             ▼
-    ┌──────────────────┐
-    │ Classify with    │
-    │ LLM (AI model)   │
-    └────────┬─────────┘
-             ▼
-    ┌──────────────────┐
-    │ Store in SQLite  │
-    │ + Optionally     │
-    │ label/comment    │
-    └────────┬─────────┘
-             ▼
-    ┌──────────────────┐
-    │ Print results    │
-    │ to terminal      │
-    └──────────────────┘
+     ┌──────────────────┐
+     │ Classify with    │
+     │ LLM (AI model)   │
+     └────────┬─────────┘
+              ▼
+     ┌──────────────────┐
+     │ Store in SQLite  │
+     │ + Optionally     │
+     │ label/comment    │
+     └────────┬─────────┘
+              ▼
+     ┌──────────────────┐
+     │ Print results    │
+     │ to terminal      │
+     └──────────────────┘
 ```
 
 ---
@@ -120,13 +120,13 @@ python triage_tool.py --repo ihv1n/gh-issue-triage --output results.json
 
 | Feature | Description |
 |---------|-------------|
-| 🤖 AI Classification | LLM-powered categorization into 5 issue types |
-| 📝 Smart Summaries | One-sentence summaries of long descriptions |
-| 🚦 Priority Detection | High/medium/low based on urgency keywords |
-| 🏷️ Auto-Labeling | Applies `bug`, `enhancement`, `priority-*` labels on GitHub |
-| 💬 Auto-Commenting | Posts triage summary as a comment on each issue |
-| 💾 Local History | SQLite database stores every triage decision |
-| 🔧 Configurable | Works with any OpenAI-compatible LLM endpoint |
+| AI Classification | LLM-powered categorization into 5 issue types |
+| Smart Summaries | One-sentence summaries of long descriptions |
+| Priority Detection | High/medium/low based on urgency keywords |
+| Auto-Labeling | Applies `bug`, `enhancement`, `priority-*` labels on GitHub |
+| Auto-Commenting | Posts triage summary as a comment on each issue |
+| Local History | SQLite database stores every triage decision |
+| Configurable | Works with any OpenAI-compatible LLM endpoint |
 
 ---
 
@@ -176,4 +176,4 @@ Please see [SECURITY.md](SECURITY.md) for our security policy and responsible di
 
 ---
 
-**Built with ❤️ for open-source maintainers.**
+Built with care for open-source maintainers.
